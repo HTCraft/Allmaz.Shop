@@ -119,7 +119,7 @@
 1. Зарегистрируйтесь на сайте обычным образом и подтвердите email (нужен рабочий SMTP, шаг 7).
 2. С вашего компьютера подключитесь к базе по **External Database URL** (`psql "<External URL>"`) и выполните:
    ```sql
-   UPDATE "User" SET role = 'ADMIN', "isVerified" = true WHERE email = 'ваш@email';
+   UPDATE users SET role = 'ADMIN', is_verified = true WHERE email = 'ваш@email';
    ```
 3. Перезайдите на сайт — в меню появится админка. Категории, товары, промокоды заведите через неё.
 

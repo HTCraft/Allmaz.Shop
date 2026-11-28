@@ -1,0 +1,148 @@
+-- Переименование таблиц, колонок, индексов, ограничений и enum-типов в snake_case.
+-- Только RENAME: данные не затрагиваются. Имена соответствуют @map/@@map в schema.prisma, а имена
+-- индексов и ограничений — стандартным именам Prisma для отображённых (mapped) таблиц и колонок.
+
+-- 1. Первичные и внешние ключи (PK переименовывается вместе со своим индексом)
+ALTER TABLE "CarouselSettings" RENAME CONSTRAINT "CarouselSettings_pkey" TO carousel_settings_pkey;
+ALTER TABLE "CarouselSlide" RENAME CONSTRAINT "CarouselSlide_pkey" TO carousel_slide_pkey;
+ALTER TABLE "CarouselSlide" RENAME CONSTRAINT "CarouselSlide_productId_fkey" TO carousel_slide_product_id_fkey;
+ALTER TABLE "Cart" RENAME CONSTRAINT "Cart_pkey" TO cart_pkey;
+ALTER TABLE "Cart" RENAME CONSTRAINT "Cart_userId_fkey" TO cart_user_id_fkey;
+ALTER TABLE "CartItem" RENAME CONSTRAINT "CartItem_cartId_fkey" TO cart_item_cart_id_fkey;
+ALTER TABLE "CartItem" RENAME CONSTRAINT "CartItem_pkey" TO cart_item_pkey;
+ALTER TABLE "CartItem" RENAME CONSTRAINT "CartItem_productId_fkey" TO cart_item_product_id_fkey;
+ALTER TABLE "Category" RENAME CONSTRAINT "Category_pkey" TO category_pkey;
+ALTER TABLE "EmailVerificationToken" RENAME CONSTRAINT "EmailVerificationToken_pkey" TO email_verification_token_pkey;
+ALTER TABLE "EmailVerificationToken" RENAME CONSTRAINT "EmailVerificationToken_userId_fkey" TO email_verification_token_user_id_fkey;
+ALTER TABLE "Favorite" RENAME CONSTRAINT "Favorite_pkey" TO favorite_pkey;
+ALTER TABLE "Favorite" RENAME CONSTRAINT "Favorite_productId_fkey" TO favorite_product_id_fkey;
+ALTER TABLE "Favorite" RENAME CONSTRAINT "Favorite_userId_fkey" TO favorite_user_id_fkey;
+ALTER TABLE "Order" RENAME CONSTRAINT "Order_pkey" TO orders_pkey;
+ALTER TABLE "Order" RENAME CONSTRAINT "Order_promoCodeId_fkey" TO orders_promo_code_id_fkey;
+ALTER TABLE "Order" RENAME CONSTRAINT "Order_userId_fkey" TO orders_user_id_fkey;
+ALTER TABLE "OrderItem" RENAME CONSTRAINT "OrderItem_orderId_fkey" TO order_item_order_id_fkey;
+ALTER TABLE "OrderItem" RENAME CONSTRAINT "OrderItem_pkey" TO order_item_pkey;
+ALTER TABLE "OrderItem" RENAME CONSTRAINT "OrderItem_productId_fkey" TO order_item_product_id_fkey;
+ALTER TABLE "PasswordResetToken" RENAME CONSTRAINT "PasswordResetToken_pkey" TO password_reset_token_pkey;
+ALTER TABLE "PasswordResetToken" RENAME CONSTRAINT "PasswordResetToken_userId_fkey" TO password_reset_token_user_id_fkey;
+ALTER TABLE "Product" RENAME CONSTRAINT "Product_categoryId_fkey" TO product_category_id_fkey;
+ALTER TABLE "Product" RENAME CONSTRAINT "Product_pkey" TO product_pkey;
+ALTER TABLE "ProductMedia" RENAME CONSTRAINT "ProductMedia_pkey" TO product_media_pkey;
+ALTER TABLE "ProductMedia" RENAME CONSTRAINT "ProductMedia_productId_fkey" TO product_media_product_id_fkey;
+ALTER TABLE "PromoCode" RENAME CONSTRAINT "PromoCode_pkey" TO promo_code_pkey;
+ALTER TABLE "Review" RENAME CONSTRAINT "Review_pkey" TO review_pkey;
+ALTER TABLE "Review" RENAME CONSTRAINT "Review_productId_fkey" TO review_product_id_fkey;
+ALTER TABLE "Review" RENAME CONSTRAINT "Review_userId_fkey" TO review_user_id_fkey;
+ALTER TABLE "User" RENAME CONSTRAINT "User_pkey" TO users_pkey;
+ALTER TABLE "UserAddress" RENAME CONSTRAINT "UserAddress_pkey" TO user_address_pkey;
+ALTER TABLE "UserAddress" RENAME CONSTRAINT "UserAddress_userId_fkey" TO user_address_user_id_fkey;
+
+-- 2. Уникальные и обычные индексы
+ALTER INDEX "CarouselSlide_productId_key" RENAME TO carousel_slide_product_id_key;
+ALTER INDEX "Cart_userId_key" RENAME TO cart_user_id_key;
+ALTER INDEX "CartItem_cartId_productId_key" RENAME TO cart_item_cart_id_product_id_key;
+ALTER INDEX "Category_name_key" RENAME TO category_name_key;
+ALTER INDEX "Category_slug_key" RENAME TO category_slug_key;
+ALTER INDEX "EmailVerificationToken_code_key" RENAME TO email_verification_token_code_key;
+ALTER INDEX "Favorite_userId_productId_key" RENAME TO favorite_user_id_product_id_key;
+ALTER INDEX "PasswordResetToken_token_key" RENAME TO password_reset_token_token_key;
+ALTER INDEX "Product_sku_key" RENAME TO product_sku_key;
+ALTER INDEX "Product_slug_key" RENAME TO product_slug_key;
+ALTER INDEX "PromoCode_code_key" RENAME TO promo_code_code_key;
+ALTER INDEX "Review_productId_idx" RENAME TO review_product_id_idx;
+ALTER INDEX "Review_userId_productId_key" RENAME TO review_user_id_product_id_key;
+ALTER INDEX "User_email_key" RENAME TO users_email_key;
+ALTER INDEX "UserAddress_userId_idx" RENAME TO user_address_user_id_idx;
+
+-- 3. Колонки
+ALTER TABLE "User" RENAME COLUMN "isVerified" TO is_verified;
+ALTER TABLE "User" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "User" RENAME COLUMN "updatedAt" TO updated_at;
+ALTER TABLE "Order" RENAME COLUMN "userId" TO user_id;
+ALTER TABLE "Order" RENAME COLUMN "paymentMethod" TO payment_method;
+ALTER TABLE "Order" RENAME COLUMN "paymentId" TO payment_id;
+ALTER TABLE "Order" RENAME COLUMN "shippingAddress" TO shipping_address;
+ALTER TABLE "Order" RENAME COLUMN "totalCents" TO total_cents;
+ALTER TABLE "Order" RENAME COLUMN "discountCents" TO discount_cents;
+ALTER TABLE "Order" RENAME COLUMN "promoCodeId" TO promo_code_id;
+ALTER TABLE "Order" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "Order" RENAME COLUMN "updatedAt" TO updated_at;
+ALTER TABLE "UserAddress" RENAME COLUMN "userId" TO user_id;
+ALTER TABLE "UserAddress" RENAME COLUMN "isDefault" TO is_default;
+ALTER TABLE "UserAddress" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "UserAddress" RENAME COLUMN "updatedAt" TO updated_at;
+ALTER TABLE "PasswordResetToken" RENAME COLUMN "userId" TO user_id;
+ALTER TABLE "PasswordResetToken" RENAME COLUMN "expiresAt" TO expires_at;
+ALTER TABLE "PasswordResetToken" RENAME COLUMN "usedAt" TO used_at;
+ALTER TABLE "PasswordResetToken" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "EmailVerificationToken" RENAME COLUMN "userId" TO user_id;
+ALTER TABLE "EmailVerificationToken" RENAME COLUMN "expiresAt" TO expires_at;
+ALTER TABLE "EmailVerificationToken" RENAME COLUMN "usedAt" TO used_at;
+ALTER TABLE "EmailVerificationToken" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "Category" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "Category" RENAME COLUMN "updatedAt" TO updated_at;
+ALTER TABLE "Product" RENAME COLUMN "priceCents" TO price_cents;
+ALTER TABLE "Product" RENAME COLUMN "categoryId" TO category_id;
+ALTER TABLE "Product" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "Product" RENAME COLUMN "updatedAt" TO updated_at;
+ALTER TABLE "ProductMedia" RENAME COLUMN "productId" TO product_id;
+ALTER TABLE "ProductMedia" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "OrderItem" RENAME COLUMN "orderId" TO order_id;
+ALTER TABLE "OrderItem" RENAME COLUMN "productId" TO product_id;
+ALTER TABLE "OrderItem" RENAME COLUMN "productTitle" TO product_title;
+ALTER TABLE "OrderItem" RENAME COLUMN "productSku" TO product_sku;
+ALTER TABLE "OrderItem" RENAME COLUMN "priceCents" TO price_cents;
+ALTER TABLE "Cart" RENAME COLUMN "userId" TO user_id;
+ALTER TABLE "Cart" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "Cart" RENAME COLUMN "updatedAt" TO updated_at;
+ALTER TABLE "CartItem" RENAME COLUMN "cartId" TO cart_id;
+ALTER TABLE "CartItem" RENAME COLUMN "productId" TO product_id;
+ALTER TABLE "CartItem" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "CartItem" RENAME COLUMN "updatedAt" TO updated_at;
+ALTER TABLE "Favorite" RENAME COLUMN "userId" TO user_id;
+ALTER TABLE "Favorite" RENAME COLUMN "productId" TO product_id;
+ALTER TABLE "Favorite" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "CarouselSlide" RENAME COLUMN "productId" TO product_id;
+ALTER TABLE "CarouselSlide" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "CarouselSlide" RENAME COLUMN "updatedAt" TO updated_at;
+ALTER TABLE "CarouselSettings" RENAME COLUMN "intervalMs" TO interval_ms;
+ALTER TABLE "CarouselSettings" RENAME COLUMN "showIndicators" TO show_indicators;
+ALTER TABLE "CarouselSettings" RENAME COLUMN "showControls" TO show_controls;
+ALTER TABLE "CarouselSettings" RENAME COLUMN "updatedAt" TO updated_at;
+ALTER TABLE "PromoCode" RENAME COLUMN "discountType" TO discount_type;
+ALTER TABLE "PromoCode" RENAME COLUMN "isActive" TO is_active;
+ALTER TABLE "PromoCode" RENAME COLUMN "maxUses" TO max_uses;
+ALTER TABLE "PromoCode" RENAME COLUMN "usedCount" TO used_count;
+ALTER TABLE "PromoCode" RENAME COLUMN "minOrderCents" TO min_order_cents;
+ALTER TABLE "PromoCode" RENAME COLUMN "expiresAt" TO expires_at;
+ALTER TABLE "PromoCode" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "PromoCode" RENAME COLUMN "updatedAt" TO updated_at;
+ALTER TABLE "Review" RENAME COLUMN "userId" TO user_id;
+ALTER TABLE "Review" RENAME COLUMN "productId" TO product_id;
+ALTER TABLE "Review" RENAME COLUMN "createdAt" TO created_at;
+ALTER TABLE "Review" RENAME COLUMN "updatedAt" TO updated_at;
+
+-- 4. Таблицы
+ALTER TABLE "User" RENAME TO users;
+ALTER TABLE "Order" RENAME TO orders;
+ALTER TABLE "UserAddress" RENAME TO user_address;
+ALTER TABLE "PasswordResetToken" RENAME TO password_reset_token;
+ALTER TABLE "EmailVerificationToken" RENAME TO email_verification_token;
+ALTER TABLE "Category" RENAME TO category;
+ALTER TABLE "Product" RENAME TO product;
+ALTER TABLE "ProductMedia" RENAME TO product_media;
+ALTER TABLE "OrderItem" RENAME TO order_item;
+ALTER TABLE "Cart" RENAME TO cart;
+ALTER TABLE "CartItem" RENAME TO cart_item;
+ALTER TABLE "Favorite" RENAME TO favorite;
+ALTER TABLE "CarouselSlide" RENAME TO carousel_slide;
+ALTER TABLE "CarouselSettings" RENAME TO carousel_settings;
+ALTER TABLE "PromoCode" RENAME TO promo_code;
+ALTER TABLE "Review" RENAME TO review;
+
+-- 5. Enum-типы (значения PENDING, PAID и т.д. не меняются)
+ALTER TYPE "Role" RENAME TO role;
+ALTER TYPE "MediaType" RENAME TO media_type;
+ALTER TYPE "PaymentMethod" RENAME TO payment_method;
+ALTER TYPE "OrderStatus" RENAME TO order_status;
+ALTER TYPE "DiscountType" RENAME TO discount_type;

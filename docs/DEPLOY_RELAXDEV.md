@@ -106,7 +106,7 @@ SEO_NOINDEX=true
 ### 3.7. Первый запуск
 `db:seed` в production **не запускайте** (создаёт `admin@example.com / admin12345`). Администратор: зарегистрируйтесь на сайте → в панели откройте «Базы данных» → проект → PostgreSQL → **«Студия: таблицы и запросы»** (SQL-редактор в браузере) и выполните:
 ```sql
-UPDATE "User" SET role = 'ADMIN', "isVerified" = true WHERE email = 'ваш@email';
+UPDATE users SET role = 'ADMIN', is_verified = true WHERE email = 'ваш@email';
 ```
 Категории, товары и промокоды заведите через админку. (Доступ к БД с компьютера — вкладка «Доступ к БД»: добавьте внешний IP в белый список и закройте порт, когда закончите.)
 
