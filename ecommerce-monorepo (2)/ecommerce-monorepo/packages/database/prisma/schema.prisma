@@ -295,3 +295,43 @@ model Review {
   @@index([productId])
   @@map("review")
 }
+
+/// Единственная запись (id всегда "singleton"): контакты, реквизиты и ссылки магазина; редактируется в админке
+model SiteSettings {
+  id           String   @id @default("singleton")
+  shopName     String   @default("Allmaz.Shop") @map("shop_name")
+  legalName    String?  @map("legal_name") // «ИП Иванов Иван Иванович» или «ООО "Ромашка"»
+  inn          String?
+  ogrn         String? // ОГРН или ОГРНИП
+  legalAddress String?  @map("legal_address")
+  storeAddress String?  @map("store_address") // адрес магазина / пункта выдачи (он же для карты)
+  phone        String?
+  phoneNote    String?  @map("phone_note") // «отдел продаж»
+  phone2       String?
+  phone2Note   String?  @map("phone2_note")
+  email        String?
+  workingHours String?  @map("working_hours")
+  vkUrl        String?  @map("vk_url")
+  telegramUrl  String?  @map("telegram_url")
+  whatsappUrl  String?  @map("whatsapp_url")
+  youtubeUrl   String?  @map("youtube_url")
+  requisites   String? // банковские реквизиты и прочее — свободный текст
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}
+
+/// Страницы с текстом, который правит администратор: оферта, политика конфиденциальности, доставка, возврат и др.
+/// Содержимое — упрощённый Markdown; подстановки вида {{phone}} берутся из SiteSettings.
+model SitePage {
+  id          String   @id @default(cuid())
+  slug        String   @unique // адрес страницы: /legal/<slug>
+  title       String
+  content     String
+  isPublished Boolean  @default(true) @map("is_published")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("site_page")
+}

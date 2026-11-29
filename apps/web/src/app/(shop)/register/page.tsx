@@ -4,9 +4,11 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { authApi } from '../../../lib/auth-api';
+import { useLegalPages } from '../../../lib/use-legal-pages';
 
 export default function RegisterPage() {
   const router = useRouter();
+  const legal = useLegalPages();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -91,6 +93,15 @@ export default function RegisterPage() {
               <button type="submit" className="btn btn-primary w-100" disabled={loading}>
                 {loading ? 'Создаём аккаунт...' : 'Зарегистрироваться'}
               </button>
+              {legal.privacy && (
+                <p className="form-text text-center mt-2 mb-0">
+                  Регистрируясь, вы соглашаетесь с{' '}
+                  <Link href={`/legal/${legal.privacy.slug}`} target="_blank">
+                    политикой конфиденциальности
+                  </Link>
+                  .
+                </p>
+              )}
             </form>
             <div className="text-center mt-3 small text-muted">
               Уже есть аккаунт? <Link href="/login">Войти</Link>

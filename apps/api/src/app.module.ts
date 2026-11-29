@@ -14,6 +14,7 @@ import { OrdersModule } from './orders/orders.module';
 import { PaymentsModule } from './payments/payments.module';
 import { ReviewsModule } from './reviews/reviews.module';
 import { AddressesModule } from './addresses/addresses.module';
+import { SiteModule } from './site/site.module';
 import { PromoCodesModule } from './promo-codes/promo-codes.module';
 import { resolveRootEnvPath } from './env-path';
 
@@ -49,6 +50,7 @@ import { resolveRootEnvPath } from './env-path';
     PromoCodesModule,
     ReviewsModule,
     AddressesModule,
+    SiteModule,
   ],
   controllers: [AppController],
   providers: [

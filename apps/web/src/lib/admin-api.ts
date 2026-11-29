@@ -145,6 +145,62 @@ export interface SalesQuery {
   to?: string;
 }
 
+export interface AdminSiteSettings {
+  shopName: string;
+  legalName: string | null;
+  inn: string | null;
+  ogrn: string | null;
+  legalAddress: string | null;
+  storeAddress: string | null;
+  phone: string | null;
+  phoneNote: string | null;
+  phone2: string | null;
+  phone2Note: string | null;
+  email: string | null;
+  workingHours: string | null;
+  vkUrl: string | null;
+  telegramUrl: string | null;
+  whatsappUrl: string | null;
+  youtubeUrl: string | null;
+  requisites: string | null;
+  updatedAt: string;
+}
+
+export type SiteSettingsInput = Partial<Omit<AdminSiteSettings, 'updatedAt'>>;
+
+export interface AdminSitePage {
+  id: string;
+  slug: string;
+  title: string;
+  content: string;
+  isPublished: boolean;
+  sortOrder: number;
+  updatedAt: string;
+  /** В тексте остались пометки «[УКАЖИТЕ …]» — страницу нельзя публиковать */
+  hasTodo: boolean;
+  /** Подстановки {{…}} из текста, для которых в настройках сайта нет данных */
+  missingSettings: string[];
+}
+
+export interface SitePageInput {
+  slug?: string;
+  title?: string;
+  content?: string;
+  isPublished?: boolean;
+  sortOrder?: number;
+}
+
+export interface SitePageList {
+  placeholders: Array<{ key: string; label: string }>;
+  items: AdminSitePage[];
+}
+
+export interface SitePagePreview {
+  html: string;
+  missingSettings: string[];
+  hasTodo: boolean;
+}
+
 export interface AdminUser {
   id: string;
   email: string;
@@ -286,6 +342,21 @@ export const adminApi = {
   listReviews: (params?: PaginationParams) =>
     request<PaginatedResult<AdminReview>>(`/admin/reviews${toQueryString(params)}`),
   deleteReview: (id: string) => request(`/admin/reviews/${id}`, { method: 'DELETE' }),
+
+  getSiteSettings: () => request<AdminSiteSettings>('/admin/site/settings'),
+  updateSiteSettings: (data: SiteSettingsInput) =>
+    request<AdminSiteSettings>('/admin/site/settings', { method: 'PUT', body: JSON.stringify(data) }),
+  listSitePages: () => request<SitePageList>('/admin/site/pages'),
+  createSitePage: (data: SitePageInput) =>
+    request<AdminSitePage>('/admin/site/pages', { method: 'POST', body: JSON.stringify(data) }),
+  updateSitePage: (id: string, data: SitePageInput) =>
+    request<AdminSitePage>(`/admin/site/pages/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteSitePage: (id: string) => request(`/admin/site/pages/${id}`, { method: 'DELETE' }),
+  previewSitePage: (content: string) =>
+    request<SitePagePreview>('/admin/site/pages/preview', {
+      method: 'POST',
+      body: JSON.stringify({ content }),
+    }),
 
   listUsers: (params?: PaginationParams) =>
     request<PaginatedResult<AdminUser>>(`/admin/users${toQueryString(params)}`),

@@ -7,6 +7,7 @@ import { cartApi, Cart } from '../../../lib/cart-api';
 import { ordersApi, promoApi, PaymentMethod, PromoValidation } from '../../../lib/orders-api';
 import { formatPrice } from '../../../lib/catalog-api';
 import { SavedAddress, addressesApi, MAX_SAVED_ADDRESSES } from '../../../lib/addresses-api';
+import { useLegalPages } from '../../../lib/use-legal-pages';
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -19,6 +20,11 @@ export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('COD');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  // Согласие с условиями требуется, только если администратор опубликовал оферту или политику
+  const legal = useLegalPages();
+  const consentRequired = Boolean(legal.offer || legal.privacy);
+  const [agree, setAgree] = useState(false);
 
   // Сохранённые адреса из личного кабинета: 'new' — ввести другой адрес
   const [savedAddresses, setSavedAddresses] = useState<SavedAddress[]>([]);
@@ -95,6 +101,10 @@ export default function CheckoutPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    if (consentRequired && !agree) {
+      setError('Подтвердите согласие с условиями оферты и политикой конфиденциальности');
+      return;
+    }
     setSubmitting(true);
     try {
       const order = await ordersApi.create({
@@ -267,7 +277,36 @@ export default function CheckoutPage() {
 
                 {error && <div className="alert alert-danger py-2">{error}</div>}
 
-                <button type="submit" className="btn btn-success btn-lg w-100" disabled={submitting}>
+                {consentRequired && (
+                  <div className="form-check mb-3">
+                    <input
+                      type="checkbox"
+                      className="form-check-input"
+                      id="agree-terms"
+                      checked={agree}
+                      onChange={(e) => setAgree(e.target.checked)}
+                    />
+                    <label className="form-check-label" htmlFor="agree-terms">
+                      Я принимаю{' '}
+                      {legal.offer && (
+                        <Link href={`/legal/${legal.offer.slug}`} target="_blank">
+                          условия оферты
+                        </Link>
+                      )}
+                      {legal.offer && legal.privacy && ' и '}
+                      {legal.privacy && (
+                        <Link href={`/legal/${legal.privacy.slug}`} target="_blank">
+                          политику конфиденциальности
+                        </Link>
+                      )}
+                    </label>
+                  </div>
+                )}
+                <button
+                  type="submit"
+                  className="btn btn-success btn-lg w-100"
+                  disabled={submitting || (consentRequired && !agree)}
+                >
                   {submitting
                     ? 'Оформляем...'
                     : paymentMethod === 'CARD'

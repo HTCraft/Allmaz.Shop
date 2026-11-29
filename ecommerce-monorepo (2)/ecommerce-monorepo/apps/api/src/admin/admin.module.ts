@@ -14,12 +14,14 @@ import { AdminOrdersService } from './orders/admin-orders.service';
 import { AdminPromoCodesController } from './promo-codes/admin-promo-codes.controller';
 import { AdminPromoCodesService } from './promo-codes/admin-promo-codes.service';
 import { AdminReviewsController } from './reviews/admin-reviews.controller';
+import { AdminSiteController } from './site/admin-site.controller';
+import { SiteModule } from '../site/site.module';
 import { AdminReviewsService } from './reviews/admin-reviews.service';
 import { MailModule } from '../mail/mail.module';
 import { OrderLifecycleModule } from '../order-lifecycle/order-lifecycle.module';
 
 @Module({
-  imports: [MailModule, OrderLifecycleModule],
+  imports: [MailModule, OrderLifecycleModule, SiteModule],
   controllers: [
     AdminProductsController,
     AdminCategoriesController,
@@ -29,6 +31,7 @@ import { OrderLifecycleModule } from '../order-lifecycle/order-lifecycle.module'
     AdminOrdersController,
     AdminPromoCodesController,
     AdminReviewsController,
+    AdminSiteController,
   ],
   providers: [
     AdminProductsService,

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getCategories, getProducts } from '../lib/catalog-api';
 import { getSiteUrl } from '../lib/seo';
+import { getSitePages } from '../lib/site-api';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,6 +16,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/catalog`, changeFrequency: 'daily', priority: 0.9 },
     { url: `${base}/contacts`, changeFrequency: 'yearly', priority: 0.3 },
   ];
+
+  for (const p of await getSitePages()) {
+    entries.push({ url: `${base}/legal/${encodeURIComponent(p.slug)}`, changeFrequency: 'yearly', priority: 0.2 });
+  }
 
   // Если API недоступен, отдаём хотя бы статические страницы — карта сайта не должна падать с 500
   try {

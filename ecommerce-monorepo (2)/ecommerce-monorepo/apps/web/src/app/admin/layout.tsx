@@ -113,6 +113,18 @@ export default async function AdminLayout({
                     </Link>
                   </li>
                   <li className="nav-item">
+                    <Link href="/admin/settings" className="nav-link">
+                      <i className="nav-icon bi bi-gear" />
+                      <p>Настройки сайта</p>
+                    </Link>
+                  </li>
+                  <li className="nav-item">
+                    <Link href="/admin/pages" className="nav-link">
+                      <i className="nav-icon bi bi-file-earmark-text" />
+                      <p>Страницы</p>
+                    </Link>
+                  </li>
+                  <li className="nav-item">
                     <Link href="/admin/sales" className="nav-link">
                       <i className="nav-icon bi bi-graph-up-arrow" />
                       <p>Аналитика</p>

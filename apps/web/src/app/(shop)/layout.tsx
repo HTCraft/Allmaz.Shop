@@ -6,12 +6,14 @@ import SearchBar from '../../components/SearchBar';
 import { AuthProvider } from '../../lib/auth-context';
 import { getSiteName, getSiteUrl, isNoIndex } from '../../lib/seo';
 import RuntimeEnv from '../../components/RuntimeEnv';
+import SiteFooter from '../../components/SiteFooter';
+import { getSiteSettings } from '../../lib/site-api';
 
 // Адрес и название сайта берутся из окружения на каждом запросе, а не при сборке
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const siteName = getSiteName();
+  const siteName = (await getSiteSettings())?.shopName || getSiteName();
   return {
     metadataBase: new URL(await getSiteUrl()),
     title: { default: `${siteName} — интернет-магазин`, template: `%s — ${siteName}` },
@@ -28,12 +30,13 @@ export async function generateMetadata(): Promise<Metadata> {
 // перевыполняет общий layout при каждой клиентской навигации, поэтому попытка
 // условно показывать/скрывать шапку сайта внутри одного layout приводила к
 // тому, что шапка "залипала" скрытой после захода в /admin.
-export default function ShopLayout({
+export default async function ShopLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const siteName = getSiteName();
+  // Название магазина — из «Настройки сайта» в админке; SITE_NAME — запасной вариант
+  const siteName = (await getSiteSettings())?.shopName || getSiteName();
 
   return (
     <html lang="ru">
@@ -73,6 +76,7 @@ export default function ShopLayout({
             </div>
           </nav>
           <div className="container">{children}</div>
+          <SiteFooter />
         </AuthProvider>
 
         <Script

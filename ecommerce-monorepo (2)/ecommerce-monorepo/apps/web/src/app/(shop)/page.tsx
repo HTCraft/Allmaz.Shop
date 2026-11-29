@@ -4,6 +4,7 @@ import { getCarousel } from '../../lib/carousel-api';
 import ProductCarousel from '../../components/ProductCarousel';
 import JsonLd from '../../components/JsonLd';
 import { getSiteName, getSiteUrl } from '../../lib/seo';
+import { getSiteSettings } from '../../lib/site-api';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const carousel = await getCarousel().catch(() => null);
-  const siteName = getSiteName();
+  const settings = await getSiteSettings();
+  const siteName = settings?.shopName || getSiteName();
   const siteUrl = await getSiteUrl();
 
   return (
@@ -20,7 +22,18 @@ export default async function HomePage() {
         data={{
           '@context': 'https://schema.org',
           '@graph': [
-            { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: siteName, url: siteUrl },
+            {
+              '@type': 'Organization',
+              '@id': `${siteUrl}/#organization`,
+              name: siteName,
+              url: siteUrl,
+              ...(settings?.legalName ? { legalName: settings.legalName } : {}),
+              ...(settings?.phone ? { telephone: settings.phone } : {}),
+              ...(settings?.email ? { email: settings.email } : {}),
+              ...(settings?.storeAddress
+                ? { address: { '@type': 'PostalAddress', streetAddress: settings.storeAddress } }
+                : {}),
+            },
             {
               '@type': 'WebSite',
               '@id': `${siteUrl}/#website`,
