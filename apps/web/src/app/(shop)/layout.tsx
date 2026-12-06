@@ -1,28 +1,25 @@
-import type { Metadata } from "next";
-import Script from "next/script";
-import Link from "next/link";
-import AuthNav from "../../components/AuthNav";
-import SearchBar from "../../components/SearchBar";
-import { AuthProvider } from "../../lib/auth-context";
-import { getSiteName, getSiteUrl, isNoIndex } from "../../lib/seo";
-import RuntimeEnv from "../../components/RuntimeEnv";
-import SiteFooter from "../../components/SiteFooter";
-import { getSiteSettings } from "../../lib/site-api";
+import type { Metadata } from 'next';
+import Script from 'next/script';
+import Link from 'next/link';
+import AuthNav from '../../components/AuthNav';
+import SearchBar from '../../components/SearchBar';
+import { AuthProvider } from '../../lib/auth-context';
+import { getSiteName, getSiteUrl, isNoIndex } from '../../lib/seo';
+import RuntimeEnv from '../../components/RuntimeEnv';
+import SiteFooter from '../../components/SiteFooter';
+import { getSiteSettings } from '../../lib/site-api';
 
 // Адрес и название сайта берутся из окружения на каждом запросе, а не при сборке
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteName = (await getSiteSettings())?.shopName || getSiteName();
   return {
     metadataBase: new URL(await getSiteUrl()),
-    title: {
-      default: `${siteName} — интернет-магазин`,
-      template: `%s — ${siteName}`,
-    },
+    title: { default: `${siteName} — интернет-магазин`, template: `%s — ${siteName}` },
     description: `${siteName}: интернет-магазин с актуальными ценами, наличием и отзывами покупателей.`,
     applicationName: siteName,
-    openGraph: { siteName, locale: "ru_RU", type: "website" },
+    openGraph: { siteName, locale: 'ru_RU', type: 'website' },
     robots: isNoIndex() ? { index: false, follow: false } : undefined,
   };
 }
@@ -58,6 +55,7 @@ export default async function ShopLayout({
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/admin-lte@4.9.1/dist/css/adminlte.min.css"
         />
+		{/* Snow Flakes */}
         <link
           href="https://cdn.jsdelivr.net/gh/Alaev-Co/snowflakes/dist/snow.min.css"
           rel="stylesheet"
@@ -73,9 +71,6 @@ export default async function ShopLayout({
                 </Link>
                 <Link href="/catalog" className="nav-link text-light">
                   Каталог
-                </Link>
-                <Link href="/news" className="nav-link text-light">
-                  Новости
                 </Link>
                 <Link href="/contacts" className="nav-link text-light">
                   Контакты
@@ -105,6 +100,7 @@ export default async function ShopLayout({
           src="https://cdn.jsdelivr.net/npm/admin-lte@4.9.1/dist/js/adminlte.min.js"
           strategy="afterInteractive"
         />
+		{/* Snow Flakes */}
         <script src="https://cdn.jsdelivr.net/gh/Alaev-Co/snowflakes/dist/Snow.min.js"></script>
         <script>new Snow ();</script>
       </body>

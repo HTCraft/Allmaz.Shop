@@ -1,7 +1,6 @@
 import { serverFetch } from '../../lib/server-fetch';
 import type { AdminStats } from '../../lib/admin-api';
 import Link from 'next/link';
-import RegistrationsChart from '../../components/RegistrationsChart';
 
 async function getStats(): Promise<AdminStats> {
   const res = await serverFetch('/admin/stats');
@@ -45,18 +44,6 @@ export default async function AdminDashboardPage() {
           </div>
         ))}
       </div>
-
-      {stats.registrations && (
-        <div className="card shadow-sm mt-4">
-          <div className="card-header d-flex justify-content-between align-items-center">
-            <h2 className="h6 mb-0">Регистрации за неделю</h2>
-            <span className="text-muted small">Всего: {stats.registrations.total}</span>
-          </div>
-          <div className="card-body">
-            <RegistrationsChart days={stats.registrations.days} />
-          </div>
-        </div>
-      )}
     </>
   );
 }

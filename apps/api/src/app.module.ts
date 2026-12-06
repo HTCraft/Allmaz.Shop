@@ -16,7 +16,6 @@ import { ReviewsModule } from './reviews/reviews.module';
 import { AddressesModule } from './addresses/addresses.module';
 import { SiteModule } from './site/site.module';
 import { PromoCodesModule } from './promo-codes/promo-codes.module';
-import { NewsModule } from './news/news.module';
 import { resolveRootEnvPath } from './env-path';
 
 @Module({
@@ -52,7 +51,6 @@ import { resolveRootEnvPath } from './env-path';
     ReviewsModule,
     AddressesModule,
     SiteModule,
-    NewsModule,
   ],
   controllers: [AppController],
   providers: [

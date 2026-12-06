@@ -20,18 +20,6 @@ interface CatalogPageProps {
   }>;
 }
 
-type SortValue = 'newest' | 'price_asc' | 'price_desc';
-
-const SORT_OPTIONS: Array<{ value: SortValue; label: string }> = [
-  { value: 'newest', label: 'Новинки' },
-  { value: 'price_asc', label: 'Дешевле' },
-  { value: 'price_desc', label: 'Дороже' },
-];
-
-/** Значение из адреса может быть любым — неизвестное считаем сортировкой по умолчанию */
-const parseSort = (raw?: string): SortValue =>
-  SORT_OPTIONS.find((o) => o.value === raw)?.value ?? 'newest';
-
 export async function generateMetadata({ searchParams }: CatalogPageProps): Promise<Metadata> {
   const params = await searchParams;
   const page = Math.max(Number(params.page ?? '1') || 1, 1);
@@ -56,7 +44,7 @@ export async function generateMetadata({ searchParams }: CatalogPageProps): Prom
   if (page > 1) canonicalParams.set('page', String(page));
   const canonical = `/catalog${canonicalParams.size ? `?${canonicalParams.toString()}` : ''}`;
 
-  const isDuplicateVariant = Boolean(search) || parseSort(params.sort) !== 'newest';
+  const isDuplicateVariant = Boolean(search) || (params.sort && params.sort !== 'newest');
 
   return {
     title,
@@ -70,7 +58,6 @@ export async function generateMetadata({ searchParams }: CatalogPageProps): Prom
 export default async function CatalogPage({ searchParams }: CatalogPageProps) {
   const params = await searchParams;
   const page = Number(params.page ?? '1') || 1;
-  const sort = parseSort(params.sort);
 
   const [categories, { items, pagination }] = await Promise.all([
     getCategories(),
@@ -78,7 +65,7 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
       page,
       category: params.category,
       search: params.search,
-      sort,
+      sort: (params.sort as 'newest' | 'price_asc' | 'price_desc') ?? 'newest',
     }),
   ]);
 
@@ -126,7 +113,6 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
             {params.category && (
               <input type="hidden" name="category" value={params.category} />
             )}
-            {sort !== 'newest' && <input type="hidden" name="sort" value={sort} />}
             <input
               type="text"
               name="search"
@@ -138,22 +124,6 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
               Найти
             </button>
           </form>
-        </div>
-      </div>
-
-      <div className="d-flex align-items-center gap-2 mb-3">
-        <span className="text-muted small">Сортировка:</span>
-        <div className="btn-group" role="group" aria-label="Сортировка товаров">
-          {SORT_OPTIONS.map((o) => (
-            <Link
-              key={o.value}
-              href={buildQuery({ sort: o.value === 'newest' ? undefined : o.value, page: undefined })}
-              className={`btn btn-sm ${sort === o.value ? 'btn-secondary' : 'btn-outline-secondary'}`}
-              aria-current={sort === o.value ? 'true' : undefined}
-            >
-              {o.label}
-            </Link>
-          ))}
         </div>
       </div>
 

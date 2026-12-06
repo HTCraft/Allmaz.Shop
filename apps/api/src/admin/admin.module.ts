@@ -15,8 +15,6 @@ import { AdminPromoCodesController } from './promo-codes/admin-promo-codes.contr
 import { AdminPromoCodesService } from './promo-codes/admin-promo-codes.service';
 import { AdminReviewsController } from './reviews/admin-reviews.controller';
 import { AdminSiteController } from './site/admin-site.controller';
-import { AdminNewsController } from './news/admin-news.controller';
-import { AdminNewsService } from './news/admin-news.service';
 import { SiteModule } from '../site/site.module';
 import { AdminReviewsService } from './reviews/admin-reviews.service';
 import { MailModule } from '../mail/mail.module';
@@ -34,7 +32,6 @@ import { OrderLifecycleModule } from '../order-lifecycle/order-lifecycle.module'
     AdminPromoCodesController,
     AdminReviewsController,
     AdminSiteController,
-    AdminNewsController,
   ],
   providers: [
     AdminProductsService,
@@ -45,7 +42,6 @@ import { OrderLifecycleModule } from '../order-lifecycle/order-lifecycle.module'
     AdminOrdersService,
     AdminPromoCodesService,
     AdminReviewsService,
-    AdminNewsService,
   ],
 })
 export class AdminModule {}

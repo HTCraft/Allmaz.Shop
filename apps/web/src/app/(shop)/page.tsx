@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getCarousel } from '../../lib/carousel-api';
-import { getHomeNews } from '../../lib/news-api';
-import NewsCard from '../../components/NewsCard';
 import ProductCarousel from '../../components/ProductCarousel';
 import JsonLd from '../../components/JsonLd';
 import { getSiteName, getSiteUrl } from '../../lib/seo';
@@ -14,7 +12,6 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const carousel = await getCarousel().catch(() => null);
-  const news = await getHomeNews();
   const settings = await getSiteSettings();
   const siteName = settings?.shopName || getSiteName();
   const siteUrl = await getSiteUrl();
@@ -54,41 +51,17 @@ export default async function HomePage() {
           ],
         }}
       />
-      {/* Единственный h1 страницы остаётся для поисковиков и экранных дикторов, но не занимает место */}
-      <h1 className="visually-hidden">{siteName}</h1>
-
       {carousel && <ProductCarousel data={carousel} />}
 
-      {news && news.latest.length > 0 && (
-        <section className="mb-4" aria-labelledby="home-news-heading">
-          <div className="d-flex justify-content-between align-items-baseline mb-3">
-            <h2 id="home-news-heading" className="h3 mb-0">
-              Новости
-            </h2>
-            <Link href="/news">Все новости</Link>
-          </div>
-
-          {/* Две самые свежие — крупно, в две колонки */}
-          <div className="row g-4 mb-4">
-            {news.latest.map((item) => (
-              <div className="col-12 col-md-6" key={item.id}>
-                <NewsCard item={item} variant="large" />
-              </div>
-            ))}
-          </div>
-
-          {/* Более старые — плиткой в три колонки (на узких экранах колонок меньше) */}
-          {news.older.length > 0 && (
-            <div className="row g-4">
-              {news.older.map((item) => (
-                <div className="col-12 col-sm-6 col-lg-4" key={item.id}>
-                  <NewsCard item={item} />
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-      )}
+      <div className="py-5 text-center">
+        <h1 className="display-5 fw-bold">{siteName}</h1>
+        <p className="col-md-8 mx-auto fs-5 text-muted">
+          Добро пожаловать! Загляните в каталог, чтобы посмотреть товары.
+        </p>
+        <Link href="/catalog" className="btn btn-primary btn-lg mt-3">
+          Перейти в каталог
+        </Link>
+      </div>
     </main>
   );
 }

@@ -20,6 +20,13 @@ export default function AuthNav() {
   if (user) {
     return (
       <div className="d-flex align-items-center gap-3">
+        {/* Пункт виден только администратору (проверка роли на сервере API остаётся обязательной) */}
+        {user.role === 'ADMIN' && (
+          <Link href="/admin" className="nav-link text-warning fw-semibold">
+            <i className="bi bi-shield-lock me-1" />
+            Администрирование
+          </Link>
+        )}
         <Link href="/favorites" className="nav-link text-light">
           Избранное
         </Link>
