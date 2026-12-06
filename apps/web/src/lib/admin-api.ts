@@ -201,6 +201,39 @@ export interface SitePagePreview {
   hasTodo: boolean;
 }
 
+export type AdminNewsStatus = 'published' | 'scheduled' | 'draft';
+
+export interface AdminNews {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string | null;
+  content: string;
+  /** Значение поля «обложка»: ссылка хранилища, /uploads/... или внешняя ссылка */
+  imageUrl: string | null;
+  /** Готовый адрес картинки для предпросмотра */
+  imageSrc: string | null;
+  isPublished: boolean;
+  publishedAt: string;
+  status: AdminNewsStatus;
+  updatedAt: string;
+}
+
+export interface NewsInput {
+  title?: string;
+  slug?: string | null;
+  summary?: string | null;
+  content?: string;
+  imageUrl?: string | null;
+  isPublished?: boolean;
+  publishedAt?: string;
+}
+
+export interface NewsImageUpload {
+  url: string;
+  src: string | null;
+}
+
 export interface AdminUser {
   id: string;
   email: string;
@@ -215,6 +248,8 @@ export interface AdminStats {
   usersCount: number;
   outOfStockCount: number;
   pendingOrdersCount: number;
+  /** Регистрации за последние 7 дней (по времени магазина) */
+  registrations: { days: Array<{ date: string; count: number }>; total: number };
 }
 
 export interface ProductFormInput {
@@ -357,6 +392,15 @@ export const adminApi = {
       method: 'POST',
       body: JSON.stringify({ content }),
     }),
+
+  listNews: (params?: PaginationParams) =>
+    request<PaginatedResult<AdminNews>>(`/admin/news${toQueryString(params)}`),
+  createNews: (data: NewsInput) =>
+    request<AdminNews>('/admin/news', { method: 'POST', body: JSON.stringify(data) }),
+  updateNews: (id: string, data: NewsInput) =>
+    request<AdminNews>(`/admin/news/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteNews: (id: string) => request(`/admin/news/${id}`, { method: 'DELETE' }),
+  uploadNewsImage: (file: File) => uploadFile<NewsImageUpload>('/admin/news/image', file),
 
   listUsers: (params?: PaginationParams) =>
     request<PaginatedResult<AdminUser>>(`/admin/users${toQueryString(params)}`),

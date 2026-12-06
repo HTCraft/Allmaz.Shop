@@ -335,3 +335,21 @@ model SitePage {
 
   @@map("site_page")
 }
+
+/// Новости магазина: выводятся на главной (две свежие крупно, остальные плиткой по три в ряд) и на странице /news.
+/// Текст — упрощённый Markdown (как у страниц сайта). Публикуется, когда isPublished = true и publishedAt уже наступила.
+model News {
+  id          String   @id @default(cuid())
+  slug        String   @unique // адрес новости: /news/<slug>
+  title       String
+  summary     String? // краткий анонс для карточки
+  content     String
+  imageUrl    String?  @map("image_url") // обложка: ссылка хранилища, /uploads/... или внешний https://
+  isPublished Boolean  @default(true) @map("is_published")
+  publishedAt DateTime @default(now()) @map("published_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([isPublished, publishedAt])
+  @@map("news")
+}

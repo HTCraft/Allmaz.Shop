@@ -5,7 +5,9 @@ import {
   buildSalesReport,
   isValidTimeZone,
   resolveRange,
+  startOfLocalDayUtc,
 } from './stats/sales-report';
+import { buildRegistrationsWeek, registrationsWindowStart } from './stats/registrations-report';
 
 const LOW_STOCK_THRESHOLD = 5;
 const DEFAULT_TIMEZONE = 'Europe/Moscow';
@@ -28,7 +30,26 @@ export class AdminStatsService {
         prisma.order.count({ where: { status: 'PENDING' } }),
       ]);
 
-    return { productsCount, categoriesCount, usersCount, outOfStockCount, pendingOrdersCount };
+    // Регистрации за последние 7 дней (по времени магазина) для графика на дашборде
+    const tz = shopTimezone();
+    const windowStart = startOfLocalDayUtc(registrationsWindowStart(tz), tz);
+    const recentUsers = await prisma.user.findMany({
+      where: { createdAt: { gte: windowStart } },
+      select: { createdAt: true },
+    });
+    const registrations = buildRegistrationsWeek(
+      recentUsers.map((u) => u.createdAt),
+      tz,
+    );
+
+    return {
+      productsCount,
+      categoriesCount,
+      usersCount,
+      outOfStockCount,
+      pendingOrdersCount,
+      registrations,
+    };
   }
 
   /**

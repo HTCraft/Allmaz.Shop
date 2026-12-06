@@ -67,6 +67,9 @@ export default async function ShopLayout({
                 <Link href="/catalog" className="nav-link text-light">
                   Каталог
                 </Link>
+                <Link href="/news" className="nav-link text-light">
+                  Новости
+                </Link>
                 <Link href="/contacts" className="nav-link text-light">
                   Контакты
                 </Link>
